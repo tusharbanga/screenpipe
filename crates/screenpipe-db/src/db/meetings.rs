@@ -1728,11 +1728,7 @@ impl DatabaseManager {
         // IDs, but the table's unique key is scoped by meeting_id. Preserve
         // every source row by namespacing its item ID as it moves to the
         // survivor, before deleting the source meetings (which cascade rows).
-        for loser_id in rows
-            .iter()
-            .map(|r| r.id)
-            .filter(|&id| id != survivor_id)
-        {
+        for loser_id in rows.iter().map(|r| r.id).filter(|&id| id != survivor_id) {
             sqlx::query(
                 "UPDATE meeting_transcript_segments \
                  SET item_id = 'merged:' || meeting_id || ':' || item_id, meeting_id = ?1 \
